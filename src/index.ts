@@ -3,6 +3,7 @@ import './styles/index.css';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/button/Button';
 export { Card, CardBody, CardTitle, type CardTitleProps } from './components/card/Card';
 export { Input, type InputProps } from './components/input/Input';
+export { Modal, type ModalProps } from './components/modal/Modal';
 export { cn } from './lib/cn';
 export {
   MYANMAR_MONTHS,
