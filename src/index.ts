@@ -4,6 +4,7 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { Card, CardBody, CardTitle, type CardTitleProps } from './components/card/Card';
 export { Input, type InputProps } from './components/input/Input';
 export { Modal, type ModalProps } from './components/modal/Modal';
+export { Select, type SelectOption, type SelectProps } from './components/select/Select';
 export { cn } from './lib/cn';
 export {
   MYANMAR_MONTHS,
