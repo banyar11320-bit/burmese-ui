@@ -21,7 +21,12 @@ export default defineConfig({
       cssFileName: 'burmese-ui',
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      external: [
+        /^react(\/|$)/,
+        /^react-dom(\/|$)/,
+        /^@radix-ui\//,
+        /^react-day-picker(\/|$)/,
+      ],
       output: {
         banner: '"use client";\n',
       },
