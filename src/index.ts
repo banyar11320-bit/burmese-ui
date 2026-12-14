@@ -1,5 +1,6 @@
 import './styles/index.css';
 
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/button/Button';
 export { cn } from './lib/cn';
 export {
   MYANMAR_MONTHS,
