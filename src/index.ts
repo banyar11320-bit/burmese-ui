@@ -5,6 +5,7 @@ export { Card, CardBody, CardTitle, type CardTitleProps } from './components/car
 export { Input, type InputProps } from './components/input/Input';
 export { Modal, type ModalProps } from './components/modal/Modal';
 export { Select, type SelectOption, type SelectProps } from './components/select/Select';
+export { Tabs, type TabItem, type TabsProps } from './components/tabs/Tabs';
 export { cn } from './lib/cn';
 export {
   MYANMAR_MONTHS,
