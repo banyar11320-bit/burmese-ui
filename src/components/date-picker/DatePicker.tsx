@@ -51,18 +51,21 @@ const navButtonClasses =
 const calendarClassNames = {
   ...defaultClassNames,
   root: cn(defaultClassNames.root, 'p-3'),
-  months: cn(defaultClassNames.months, 'flex gap-4'),
+  months: cn(defaultClassNames.months, 'relative flex gap-4'),
   month: cn(defaultClassNames.month, 'flex flex-col gap-2'),
   month_caption: cn(
     defaultClassNames.month_caption,
-    'flex h-9 items-center justify-between gap-2',
+    'flex h-9 items-center justify-center',
   ),
   caption_label: cn(
     defaultClassNames.caption_label,
     'text-sm font-semibold text-slate-900 dark:text-slate-100',
     myText,
   ),
-  nav: cn(defaultClassNames.nav, 'flex items-center gap-1'),
+  nav: cn(
+    defaultClassNames.nav,
+    'absolute inset-x-0 top-0 z-10 flex items-center justify-between',
+  ),
   button_previous: cn(defaultClassNames.button_previous, navButtonClasses),
   button_next: cn(defaultClassNames.button_next, navButtonClasses),
   chevron: cn(defaultClassNames.chevron, 'h-4 w-4'),
