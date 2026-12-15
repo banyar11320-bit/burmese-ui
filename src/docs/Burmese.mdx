@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BurmeseTextComparison } from './BurmeseTextComparison';
+
+<Meta title="Burmese/Why Burmese needs this" />
+
+# မြန်မာစာအတွက် ဘာကြောင့် အထူးပြင်ဆင်ရသလဲ
+
+Burmese (Myanmar) script is not a simple left-to-right alphabet. Consonants,
+vowels, medials and tone marks stack above and below the base letter, and words
+are written without spaces between them. Two small CSS decisions keep that text
+readable: a tall line height and wrapping that can break anywhere.
+
+Every component in `burmese-ui` appends `myText`:
+
+```
+font-myanmar leading-[1.9] [overflow-wrap:anywhere]
+```
+
+`myText` is added **last** inside `cn(...)`, because `tailwind-merge` keeps the
+last value for conflicting utilities. If it came first, a component's own
+`leading-*` class would silently drop `leading-[1.9]`.
+
+## Line height: `leading-[1.9]`
+
+With `leading-none` or a fixed `h-*` height, the marks above and below the base
+letter collide with the previous line or get clipped. `leading-[1.9]` gives the
+stacked glyphs room without changing the font size.
+
+<BurmeseTextComparison variant="line-height" />
+
+Components use `min-h-*` rather than `h-*` for the same reason: the box grows
+with the text instead of cutting the tallest marks off.
+
+## Word wrapping: `[overflow-wrap:anywhere]`
+
+Burmese does not put spaces between words. To a browser, a whole sentence is one
+long "word", so it overflows cards, toasts and buttons instead of wrapping.
+`overflow-wrap: anywhere` lets the line break at any glyph boundary.
+
+<BurmeseTextComparison variant="wrapping" />
+
+## The font
+
+The theme's `--font-myanmar` stack starts with **Noto Sans Myanmar**, then
+Padauk, then the system UI font. Zawgyi is out of scope: this kit is Unicode
+only.
