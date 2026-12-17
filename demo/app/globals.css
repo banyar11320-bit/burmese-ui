@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-noto-sans-myanmar), "Noto Sans Myanmar", "Padauk", system-ui, sans-serif;
+  --font-display: var(--font-noto-serif-myanmar), "Noto Serif Myanmar", "Noto Sans Myanmar", serif;
+  --font-myanmar: var(--font-noto-sans-myanmar), "Noto Sans Myanmar", "Padauk", system-ui, sans-serif;
+
+  --color-steam: #f1f5ef;
+  --color-ink: #10241b;
+  --color-paper: #ffffff;
+  --color-alert-600: #b91c1c;
+  --color-alert-300: #fca5a5;
+
+  --color-leaf-50: #f1f7f2;
+  --color-leaf-100: #dcefe1;
+  --color-leaf-200: #b9dfc4;
+  --color-leaf-300: #8bc8a0;
+  --color-leaf-400: #57a978;
+  --color-leaf-500: #318a58;
+  --color-leaf-600: #206f46;
+  --color-leaf-700: #195839;
+  --color-leaf-800: #15462f;
+  --color-leaf-900: #113928;
+  --color-leaf-950: #081f15;
+
+  --color-milk-50: #fdf8ee;
+  --color-milk-100: #f9ebcd;
+  --color-milk-200: #f2d59b;
+  --color-milk-300: #ebba66;
+  --color-milk-400: #e3a044;
+  --color-milk-500: #d07f28;
+  --color-milk-600: #b3621d;
+  --color-milk-700: #8f4a1c;
+  --color-milk-800: #743c1c;
+  --color-milk-900: #60321a;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes steam-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 0.4;
+  }
+}
+
+.steam {
+  animation: steam-rise 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam {
+    animation: none;
+  }
+}
