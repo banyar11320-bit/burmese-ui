@@ -1,5 +1,5 @@
 import * as Popover from '@radix-ui/react-popover';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { DayPicker, getDefaultClassNames, type Matcher } from 'react-day-picker';
 import { cn } from '../../lib/cn';
 import {
@@ -112,7 +112,7 @@ export function DatePicker({
   numerals = 'myanmar',
 }: DatePickerProps) {
   const [open, setOpen] = useState(false);
-  const [triggerId] = useState(() => `date-picker-${Math.random().toString(36).slice(2, 9)}`);
+  const triggerId = useId();
 
   const selected = isValidDate(value) ? value : undefined;
   const latin = numerals === 'latin';

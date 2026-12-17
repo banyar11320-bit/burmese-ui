@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { MYANMAR_WEEKDAYS_SHORT } from '../../lib/myanmar';
@@ -83,6 +84,20 @@ describe('DatePicker', () => {
 
     expect(trigger()).toHaveTextContent('ရက်စွဲ ရွေးပါ');
     expect(trigger().textContent).not.toContain('NaN');
+  });
+
+  it('renders identical server HTML across renders and links the label to the trigger', () => {
+    const first = renderToString(<DatePicker label={label} value={value} />);
+    const second = renderToString(<DatePicker label={label} value={value} />);
+
+    expect(first).toBe(second);
+
+    const container = document.createElement('div');
+    container.innerHTML = first;
+    const labelElement = container.querySelector('label');
+    const triggerElement = container.querySelector('button');
+    expect(labelElement?.getAttribute('for')).toBeTruthy();
+    expect(labelElement?.getAttribute('for')).toBe(triggerElement?.id);
   });
 
   it('has no accessibility violations', async () => {
