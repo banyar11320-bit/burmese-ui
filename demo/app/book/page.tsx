@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import {
   Button,
   DatePicker,
@@ -31,18 +31,6 @@ const primaryButtonClass =
   "bg-leaf-800 hover:bg-leaf-700 focus-visible:ring-leaf-500 " +
   "dark:bg-milk-400 dark:text-leaf-950 dark:hover:bg-milk-300 dark:focus-visible:ring-milk-300";
 
-const subscribeToNothing = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
-
-/**
- * DatePicker seeds its trigger id with Math.random() during render, so the
- * server and client markup disagree. Render it only after hydration.
- */
-function useIsClient() {
-  return useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
-}
-
 export default function BookPage() {
   const { toast } = useToast();
   const [name, setName] = useState("");
@@ -50,7 +38,6 @@ export default function BookPage() {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [open, setOpen] = useState(false);
-  const datePickerReady = useIsClient();
 
   const partyLabel = partyOptions.find((option) => option.value === party)?.label ?? "";
   const dateLabel = date ? formatMyanmarDate(date) : "";
@@ -127,7 +114,11 @@ export default function BookPage() {
           />
 
           <div className="flex flex-col gap-1.5">
-            {datePickerReady ? (
+            <Suspense
+              fallback={
+                <div className="min-h-11 rounded-md border border-leaf-200 bg-paper dark:border-leaf-800 dark:bg-leaf-900" />
+              }
+            >
               <DatePicker
                 label="လာရောက်မည့် ရက်စွဲ"
                 value={date}
@@ -136,14 +127,7 @@ export default function BookPage() {
                   if (errors.date) setErrors((previous) => ({ ...previous, date: undefined }));
                 }}
               />
-            ) : (
-              <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-leaf-950 dark:text-leaf-50">
-                  လာရောက်မည့် ရက်စွဲ
-                </span>
-                <div className="min-h-11 rounded-md border border-leaf-200 bg-paper dark:border-leaf-800 dark:bg-leaf-900" />
-              </div>
-            )}
+            </Suspense>
             {errors.date ? (
               <p className="text-sm text-alert-600 dark:text-alert-300">{errors.date}</p>
             ) : null}
