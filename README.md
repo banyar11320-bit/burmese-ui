@@ -11,7 +11,7 @@ React + Tailwind components that render Burmese (Myanmar Unicode) text correctly
 npm install burmese-ui
 ```
 
-Requires React 18+ and React DOM 18+. The package ships compiled CSS at `burmese-ui/styles.css`; no Tailwind config change is needed to use the components.
+Requires React 18+ (tested with React 19) and React DOM 18+. The package ships compiled CSS at `burmese-ui/styles.css`; no Tailwind config change is needed to use the components.
 
 ## Usage
 

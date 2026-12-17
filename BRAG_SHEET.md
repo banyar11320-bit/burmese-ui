@@ -13,7 +13,7 @@
 
 ## Tech
 
-- **React 19** (peer dependency React 18+) and **TypeScript**
+- **React 19** (peer dependency React 18+ (tested with React 19)) and **TypeScript**
 - **Tailwind CSS v4** via `@tailwindcss/vite`
 - **Vite** library mode with `vite-plugin-dts` for ESM, CJS, CSS, and type declarations
 - **Radix UI** primitives: Dialog, Select, Tabs, Toast, Popover
@@ -32,6 +32,11 @@
 - `npm test`: **11 test files passed**, **58 tests passed**
 - Accessibility: **8 axe tests** (one per component), all passing
 - Every component includes a Burmese-text test and an axe test
+
+### Continuous integration
+
+- The GitHub Actions CI workflow (install, test, build, check:dist) passed on GitHub Actions.
+- The Storybook build step also succeeded in CI.
 
 ### Build sizes
 
@@ -55,7 +60,9 @@ From `npm pack --dry-run`:
 ### Demo
 
 - Next.js production build passes for `/`, `/book`, and `/_not-found`.
-- The booking flow renders Input, Select, DatePicker, Modal, Button, and Toast, with Dark mode verified in the browser console with no hydration warnings.
+- The booking flow renders Input, Select, DatePicker, Modal, Button, and Toast.
+- Dark mode was checked visually in the browser.
+- No hydration warnings appeared in the browser console.
 
 ### After launch
 
@@ -64,8 +71,8 @@ From `npm pack --dry-run`:
 
 ## Launch checklist
 
-- [ ] Deploy the demo site and add the live demo link to the README (docs and live demo links will be added at launch).
-- [ ] Publish the Storybook docs to GitHub Pages and add the docs link to the README (docs and live demo links will be added at launch).
+- [ ] Deploy the demo site and add the live demo link to the README.
+- [ ] Publish the Storybook docs to GitHub Pages and add the docs link to the README.
 - [ ] Create the 6 good-first issues from `docs/good-first-issues.md` with the suggested labels.
 - [ ] Create the `v0.1.0` release tag and publish `burmese-ui` to npm.
 - [ ] Confirm the CI, Storybook Pages, and npm release workflows pass on GitHub.
